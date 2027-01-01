@@ -1,0 +1,62 @@
+{
+  "appName": "Clarimed",
+  "tagline": "Intindihin ang gamot mo, inumin nang tama, at alamin kung kailan kailangang magpatingin.",
+  "safetyDisclaimer": "Tinutulungan ka ng app na ito na maintindihan ang iyong gamot. Hindi ito kapalit ng doktor o pharmacist. Huwag magsimula, tumigil, o magbago ng gamot nang hindi nagtatanong sa kanila. Para sa malalang sintomas, pumunta agad sa emergency care.",
+  "interactionNoticeTitle": "Hindi pa nagche-check ng interactions",
+  "interactionNoticeBody": "Ang bersyong ito ay HINDI nagche-check ng kontrahan sa ibang gamot, sakit, o allergy. Laging magtanong sa doktor o pharmacist bago pagsabayin ang mga gamot.",
+  "draftBannerTitle": "DRAFT — Naghihintay ng Review ng Lisensyadong Pharmacist",
+  "draftBannerBody": "Ang sample entry na ito ay para sa prototype testing at pharmacist review pa lamang. Huwag muna gamitin para sa aktwal na pasyente hanggang hindi aprubado.",
+  "approvedBadge": "Aprubado ng Pharmacist",
+  "reviewerLabel": "Sinuri ni",
+  "reviewDateLabel": "Huling review",
+  "sourcesLabel": "Mga basehan (Sources)",
+  "combinationPillBadge": "Combination Pill",
+  "header": {
+    "languageLabel": "Wika",
+    "clearData": "Burahin ang Data Ko",
+    "clearDataTitle": "Burahin lahat ng naka-save na data sa device na ito?",
+    "clearDataBody": "Walang online account ang Clarimed. Buburahin nito ang napiling wika, safety notice, at mga huling tiningnang gamot sa device na ito.",
+    "cancel": "Kanselahin",
+    "confirmClear": "Oo, burahin lahat"
+  },
+  "welcome": {
+    "heading": "Piliin ang iyong wika",
+    "subheading": "Puwede kang magpalit ng wika kahit kailan sa itaas ng screen.",
+    "safetyHeading": "Mahalagang paalala sa kaligtasan",
+    "privacyNote": "Hindi kailangan ng account. Nananatili sa device mo ang info mo at puwede mong burahin kahit kailan.",
+    "continueButton": "Naiintindihan ko — Magpatuloy"
+  },
+  "search": {
+    "heading": "Hanapin ang gamot mo sa high blood",
+    "placeholder": "I-type ang generic o brand name (hal. Amlodipine, Lifezar, Norvasc)...",
+    "label": "Maghanap ng gamot gamit ang generic o brand name",
+    "clearSearch": "Burahin",
+    "recentHeading": "Huling tiningnan sa device na ito",
+    "availableHeading": "Mga available na gamot (Prototype)",
+    "brandsPrefix": "Mga karaniwang brand:",
+    "viewWarningsQuick": "Tingnan ang urgent warnings",
+    "notFoundTitle": "Wala pa sa aming database",
+    "notFoundBody": "Wala pang beripikadong impormasyon ang Clarimed para sa \"{{query}}\". Hindi kami nanghuhula. Magtanong sa iyong doktor o pharmacist tungkol sa gamot na ito."
+  },
+  "medicine": {
+    "backToSearch": "Bumalik sa paghahanap",
+    "openWarningsCta": "Tingnan ang Side-Effect at Emergency Warnings",
+    "purposeHeading": "Para saan ang gamot na ito",
+    "howToTakeHeading": "Paano ito inumin ayon sa reseta",
+    "howItWorksHeading": "Paano ito gumagana",
+    "foodMineralHeading": "Paalala sa Pagkain at Minerals",
+    "factCheckHeading": "Mga Karaniwang Haka-haka at Fact-Check",
+    "claimLabel": "Karaniwang sabi-sabi",
+    "factLabel": "Totoo (Fact)",
+    "notFoundPage": "Hindi nakita ang gamot."
+  },
+  "warnings": {
+    "backToMedicine": "Bumalik sa {{name}}",
+    "heading": "Mga Babala sa Side Effects",
+    "urgentHeading": "Pumunta Agad sa Emergency Room",
+    "urgentSubheading": "Humingi agad ng emergency care o pumunta sa pinakamalapit na ospital kung maramdaman ang alinman sa mga ito:",
+    "callDoctorHeading": "Kailan Dapat Tumawag sa Doktor",
+    "commonHeading": "Mga Karaniwang Side Effects",
+    "commonSubheading": "Madalas ay banayad lang ito. Sabihin sa doktor o pharmacist kung nakakaabala o hindi nawawala."
+  }
+}

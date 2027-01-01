@@ -1,0 +1,62 @@
+{
+  "appName": "Clarimed",
+  "tagline": "Understand your medicine, take it properly, and know when to ask for help.",
+  "safetyDisclaimer": "This app helps you understand your medicine. It does not replace your doctor or pharmacist. Do not start, stop or change a medicine without asking them. For severe symptoms, get emergency care now.",
+  "interactionNoticeTitle": "Does not check interactions yet",
+  "interactionNoticeBody": "This version does NOT check clashes with other medicines, health conditions, or allergies. Always ask your doctor or pharmacist before combining medicines.",
+  "draftBannerTitle": "DRAFT — Pending Licensed Pharmacist Review",
+  "draftBannerBody": "This sample entry is for prototype testing and pharmacist review only. Do not use for patient care until approved.",
+  "approvedBadge": "Pharmacist Approved",
+  "reviewerLabel": "Reviewed by",
+  "reviewDateLabel": "Last reviewed",
+  "sourcesLabel": "Sources",
+  "combinationPillBadge": "Combination Pill",
+  "header": {
+    "languageLabel": "Language",
+    "clearData": "Clear My Data",
+    "clearDataTitle": "Delete all saved data on this device?",
+    "clearDataBody": "Clarimed has no online account. This will clear your language choice, safety acknowledgment, and recently viewed medicines stored on this device.",
+    "cancel": "Cancel",
+    "confirmClear": "Yes, clear all data"
+  },
+  "welcome": {
+    "heading": "Choose your language",
+    "subheading": "You can switch languages anytime at the top of the screen.",
+    "safetyHeading": "Important safety notice",
+    "privacyNote": "No account needed. Your preferences stay on this device and you can delete them anytime.",
+    "continueButton": "I understand — Continue"
+  },
+  "search": {
+    "heading": "Find your blood pressure medicine",
+    "placeholder": "Type generic or brand name (e.g., Amlodipine, Lifezar, Norvasc)...",
+    "label": "Search medicine by generic or brand name",
+    "clearSearch": "Clear",
+    "recentHeading": "Recently viewed on this device",
+    "availableHeading": "Available medicines (Prototype)",
+    "brandsPrefix": "Common brands:",
+    "viewWarningsQuick": "View urgent warnings",
+    "notFoundTitle": "Not in our database yet",
+    "notFoundBody": "Clarimed does not have verified information for \"{{query}}\" yet. We never guess. Please ask your doctor or pharmacist about this medicine."
+  },
+  "medicine": {
+    "backToSearch": "Back to search",
+    "openWarningsCta": "See Side-Effect & Emergency Warnings",
+    "purposeHeading": "What this medicine is for",
+    "howToTakeHeading": "How to take it as prescribed",
+    "howItWorksHeading": "How it works",
+    "foodMineralHeading": "Food & Mineral Cautions",
+    "factCheckHeading": "Common Myths & Online Fact-Check",
+    "claimLabel": "Common claim",
+    "factLabel": "Fact",
+    "notFoundPage": "Medicine not found."
+  },
+  "warnings": {
+    "backToMedicine": "Back to {{name}}",
+    "heading": "Side-Effect Warnings",
+    "urgentHeading": "Get Emergency Care Now",
+    "urgentSubheading": "Go to the nearest emergency room or call for emergency help immediately if you notice any of these signs:",
+    "callDoctorHeading": "When to Call Your Doctor",
+    "commonHeading": "Common Side Effects",
+    "commonSubheading": "These are usually mild. Tell your doctor or pharmacist if they bother you or do not go away."
+  }
+}

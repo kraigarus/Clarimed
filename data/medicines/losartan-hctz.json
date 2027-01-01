@@ -1,0 +1,93 @@
+{
+  "id": "losartan-hctz",
+  "genericName": "Losartan + Hydrochlorothiazide",
+  "commonBrandNames": ["Hyzaar", "Lifezar Plus", "Co-Losar", "Losartan + HCTZ"],
+  "isCombination": true,
+  "drugClass": "ARB + Thiazide Diuretic (Combination Pill)",
+  "reviewStatus": "draft",
+  "reviewer": {
+    "name": "Pending Licensed Pharmacist Review",
+    "credentials": null
+  },
+  "lastReviewedDate": "2027-01-01",
+  "sources": [
+    "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
+    "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
+  ],
+  "content": {
+    "en": {
+      "purpose": "This combination pill puts two blood pressure medicines in one tablet to help control high blood pressure when one medicine alone is not enough.",
+      "howItWorks": "Losartan relaxes your blood vessels, while Hydrochlorothiazide (a water pill) helps your kidneys remove extra salt and water from your body.",
+      "howToTake": [
+        "Take it once daily as prescribed, preferably in the morning so extra trips to the bathroom do not disturb your sleep.",
+        "You can take it with or without food.",
+        "Because this tablet already contains two medicines, check with your pharmacist before taking any other blood pressure pill.",
+        "Do not take it if you are pregnant—tell your doctor immediately if you become pregnant."
+      ],
+      "urgentWarnings": [
+        "Swelling of your face, lips, tongue, or throat, or trouble breathing.",
+        "Fainting, severe dizziness, or confusion.",
+        "Sudden eye pain or sudden blurred vision (rare but urgent side effect of Hydrochlorothiazide).",
+        "Severe muscle cramps, extreme weakness, or fast/irregular heartbeat (signs of an electrolyte imbalance)."
+      ],
+      "whenToSeeDoctor": [
+        "Severe vomiting, diarrhea, or heavy sweating that could cause dehydration.",
+        "Frequent dizziness when standing up.",
+        "New joint pain or swelling (such as a gout flare).",
+        "Painful sunburn or unusual skin sensitivity to sunlight."
+      ],
+      "commonSideEffects": [
+        "Urinating more often, especially in the first few weeks.",
+        "Mild dizziness when standing up quickly.",
+        "Feeling mildly tired or thirsty."
+      ],
+      "foodAndMineralCautions": [
+        "Mineral balance caution: This combination affects body minerals like sodium and potassium. Do NOT start potassium supplements, electrolyte powders, or salt substitutes without asking your doctor first.",
+        "Your doctor may check your blood minerals (electrolytes) and kidney function through simple lab tests."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Online Reel claim: \"Taking a combination pill means your body is addicted to medicine—just drink more water and stop taking it.\"",
+          "fact": "Blood pressure medicines are not addictive. A combination pill simply makes it easier to take two safe, proven medicines in one tablet. Never stop taking it without your doctor's guidance."
+        }
+      ]
+    },
+    "fil": {
+      "purpose": "Pinagsama ng combination pill na ito ang dalawang gamot sa high blood sa isang tableta para mas makontrol ang blood pressure kung hindi sapat ang isang gamot lang.",
+      "howItWorks": "Pinaparelax ng Losartan ang ugat ng dugo, habang ang Hydrochlorothiazide (water pill) ay tumutulong sa bato na maglabas ng sobrang asin at tubig sa katawan.",
+      "howToTake": [
+        "Inumin isang beses sa isang araw ayon sa reseta—mas mainam sa umaga para hindi maistorbo ang tulog mo sa madalas na pag-ihi.",
+        "Puwedeng inumin nang may pagkain o wala.",
+        "Dahil dalawang gamot na ito sa isang tableta, magtanong muna sa pharmacist bago uminom ng ibang gamot sa high blood.",
+        "Huwag inumin kung buntis—sabihin agad sa doktor kung ikaw ay buntis."
+      ],
+      "urgentWarnings": [
+        "Pamamaga ng mukha, labi, dila, o lalamunan, o hirap sa paghinga.",
+        "Pagkahimatay, matinding pagkahilo, o pagkalito.",
+        "Biglaang pananakit ng mata o biglaang paglabo ng paningin (bihira pero urgent na side effect ng Hydrochlorothiazide).",
+        "Matinding pulikat, sobrang panghihina, o mabilis/hindi regular na tibok ng puso (senyales ng electrolyte imbalance)."
+      ],
+      "whenToSeeDoctor": [
+        "Matinding pagsusuka, pagtatae, o sobrang pagpapawis na puwedeng magdulot ng dehydration.",
+        "Madalas na pagkahilo kapag tumatayo.",
+        "Bagong pananakit o pamamaga ng kasukasuan (tulad ng gout).",
+        "Madaling masunog ang balat sa araw."
+      ],
+      "commonSideEffects": [
+        "Mas madalas na pag-ihi, lalo na sa unang mga linggo.",
+        "Bahagyang pagkahilo kapag biglang tumayo.",
+        "Bahagyang pagkapagod o pagkauhaw."
+      ],
+      "foodAndMineralCautions": [
+        "Paalala sa Minerals (Electrolytes): Naaapektuhan ng combination pill na ito ang sodium at potassium sa katawan. HUWAG uminom ng potassium supplement o salt substitute nang walang payo ng doktor.",
+        "Maaaring magpa-lab test ang doktor mo para masigurong balanse ang iyong minerals at maayos ang kidneys."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Sabi sa Facebook Reel: \"Nakaka-adik daw ang combination pill—uminom na lang ng maraming tubig at itigil na ang gamot.\"",
+          "fact": "Hindi nakaka-adik ang gamot sa high blood. Pinagsama lang ang dalawang ligtas na gamot sa isang tableta para mas madaling inumin. Huwag itong itigil nang walang payo ng doktor."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "amlodipine",
+  "genericName": "Amlodipine",
+  "commonBrandNames": ["Norvasc", "Amlodin", "Amvasc", "Amlogard"],
+  "isCombination": false,
+  "drugClass": "Calcium Channel Blocker",
+  "reviewStatus": "draft",
+  "reviewer": {
+    "name": "Pending Licensed Pharmacist Review",
+    "credentials": null
+  },
+  "lastReviewedDate": "2027-01-01",
+  "sources": [
+    "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
+    "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
+  ],
+  "content": {
+    "en": {
+      "purpose": "Amlodipine lowers high blood pressure. Keeping your blood pressure under control helps protect your heart, brain, and kidneys.",
+      "howItWorks": "It gently relaxes and widens your blood vessels so your heart can pump blood more easily.",
+      "howToTake": [
+        "Take it once a day, at the exact dose your doctor prescribed.",
+        "Take it around the same time each day so it is easier to remember.",
+        "You can take it with or without food.",
+        "Keep taking it every day even if you feel completely fine. Do not stop without asking your doctor.",
+        "If you miss a dose, follow your doctor's or pharmacist's advice. Never take a double dose to make up for a missed one."
+      ],
+      "urgentWarnings": [
+        "Chest pain that gets worse, feels heavy, or spreads to your arm, neck, or jaw.",
+        "Trouble breathing, shortness of breath, or wheezing.",
+        "Swelling of your face, lips, tongue, or throat, or a severe skin rash (signs of an allergic reaction).",
+        "Fainting, severe dizziness, or feeling like you are about to pass out."
+      ],
+      "whenToSeeDoctor": [
+        "Noticeable swelling in your ankles, feet, or lower legs that does not go away.",
+        "Fast, pounding, or irregular heartbeat.",
+        "Dizziness that makes daily activities unsafe.",
+        "Your blood pressure stays high or drops much lower than your doctor's target."
+      ],
+      "commonSideEffects": [
+        "Mild swelling in the ankles or feet.",
+        "Mild dizziness or lightheadedness, especially when standing up quickly.",
+        "Feeling warm or flushed in the face.",
+        "Mild headache or feeling tired."
+      ],
+      "foodAndMineralCautions": [
+        "Reducing salty food (high sodium) helps your blood pressure medicine work better.",
+        "Ask your doctor or pharmacist before taking any new mineral supplements or herbal products."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Online Reel claim: \"Once your blood pressure feels normal, you can stop taking Amlodipine or replace it with an organic tea.\"",
+          "fact": "High blood pressure usually has no symptoms. Stopping your medicine suddenly can make your blood pressure spike and raise your risk of stroke or heart attack. No organic tea cures hypertension—always talk to your doctor before changing any medicine."
+        }
+      ]
+    },
+    "fil": {
+      "purpose": "Pinapababa ng Amlodipine ang mataas na blood pressure (high blood). Nakakatulong ito na maprotektahan ang iyong puso, utak, at bato (kidneys).",
+      "howItWorks": "Pinaparelax at pinapaluwag nito ang mga ugat ng dugo para mas madaling makapag-pump ang puso.",
+      "howToTake": [
+        "Inumin ito nang isang beses sa isang araw, ayon sa eksaktong dose na nireseta ng doktor.",
+        "Inumin sa parehong oras araw-araw para hindi makalimutan.",
+        "Puwedeng inumin nang may laman o walang laman ang tiyan.",
+        "Ituloy ang pag-inom araw-araw kahit pakiramdam mo ay ayos ka na. Huwag itigil nang walang payo ng doktor.",
+        "Kung nakalimutan ang isang dose, magtanong sa doktor o pharmacist. Huwag uminom ng dobleng dose."
+      ],
+      "urgentWarnings": [
+        "Pananakit o paninikip ng dibdib, lalo na kung lumalala o kumakalat sa braso, leeg, o panga.",
+        "Hirap sa paghinga o hinihingal nang malala.",
+        "Pamamaga ng mukha, labi, dila, o lalamunan, o matinding pantal (palatandaan ng allergic reaction).",
+        "Pagkahimatay o matinding pagkahilo na parang tutumba."
+      ],
+      "whenToSeeDoctor": [
+        "Kapansin-pansing pamamaga ng paa o bukung-bukong (ankles) na hindi nawawala.",
+        "Mabilis o hindi regular na tibok ng puso.",
+        "Pagkahilo na nakakaapekto sa pang-araw-araw na gawain.",
+        "Mataas pa rin o sobrang baba ng blood pressure kumpara sa target ng doktor mo."
+      ],
+      "commonSideEffects": [
+        "Bahagyang pamamaga ng paa o bukung-bukong.",
+        "Bahagyang pagkahilo, lalo na kapag biglang tumayo.",
+        "Pakiramdam na mainit o namumula ang mukha.",
+        "Bahagyang sakit ng ulo o pagkapagod."
+      ],
+      "foodAndMineralCautions": [
+        "Ang pagbabawas ng maalat na pagkain (sodium) ay nakakatulong para mas gumana nang maayos ang gamot sa high blood.",
+        "Magtanong muna sa doktor o pharmacist bago uminom ng kahit anong mineral supplement o herbal product."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Sabi sa Facebook Reel: \"Kapag normal na ang pakiramdam mo, puwede nang itigil ang Amlodipine o palitan ng organic tea.\"",
+          "fact": "Madalas walang nararamdamang sintomas ang high blood. Ang biglang pagtigil sa maintenance na gamot ay puwedeng magpataas ulit ng BP at magdulot ng stroke o atake sa puso. Walang organic tea na nakakagamot ng high blood—laging magtanong sa doktor bago magbago ng gamot."
+        }
+      ]
+    }
+  }
+}

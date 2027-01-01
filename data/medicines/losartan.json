@@ -1,0 +1,93 @@
+{
+  "id": "losartan",
+  "genericName": "Losartan",
+  "commonBrandNames": ["Cozaar", "Lifezar", "Losar", "Getzar"],
+  "isCombination": false,
+  "drugClass": "Angiotensin II Receptor Blocker (ARB)",
+  "reviewStatus": "draft",
+  "reviewer": {
+    "name": "Pending Licensed Pharmacist Review",
+    "credentials": null
+  },
+  "lastReviewedDate": "2027-01-01",
+  "sources": [
+    "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
+    "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
+  ],
+  "content": {
+    "en": {
+      "purpose": "Losartan lowers high blood pressure and helps protect your heart and kidneys.",
+      "howItWorks": "It blocks a natural body chemical that tightens blood vessels, helping blood flow more smoothly.",
+      "howToTake": [
+        "Take the exact dose your doctor prescribed, at the same time each day.",
+        "You can take it with or without food.",
+        "Keep taking it daily even if you feel fine. Do not stop without talking to your doctor.",
+        "If you are pregnant or planning to become pregnant, tell your doctor right away—Losartan can harm an unborn baby."
+      ],
+      "urgentWarnings": [
+        "Swelling of your face, lips, tongue, or throat, or trouble breathing.",
+        "Fainting, severe dizziness, or extreme weakness.",
+        "Signs of dangerously high potassium: unusual muscle weakness, slow or irregular heartbeat, or chest pain.",
+        "Very little or no urination, or sudden severe swelling in your legs."
+      ],
+      "whenToSeeDoctor": [
+        "Ongoing dizziness or lightheadedness.",
+        "Severe vomiting or diarrhea (dehydration can drop your blood pressure too low).",
+        "If you find out you are pregnant.",
+        "Your blood pressure remains higher than your doctor's goal."
+      ],
+      "commonSideEffects": [
+        "Mild dizziness, especially during the first few days or when standing up quickly.",
+        "Feeling tired.",
+        "Mild back pain or stuffy nose."
+      ],
+      "foodAndMineralCautions": [
+        "Potassium caution: Losartan can raise potassium levels in your blood. Do NOT take potassium supplements or use potassium-based salt substitutes unless your doctor specifically tells you to.",
+        "Keep your sodium (salt) intake moderate and attend any lab tests your doctor orders to check your potassium and kidneys."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Online Reel claim: \"Maintenance medicines like Losartan destroy your kidneys—switch to herbal capsules instead.\"",
+          "fact": "Uncontrolled high blood pressure is a leading cause of kidney damage. When prescribed and monitored by a doctor, Losartan actually helps protect the kidneys. Never switch to unverified herbal capsules without asking your doctor."
+        }
+      ]
+    },
+    "fil": {
+      "purpose": "Pinapababa ng Losartan ang mataas na blood pressure at nakakatulong na maprotektahan ang puso at bato (kidneys).",
+      "howItWorks": "Hinaharangan nito ang kemikal sa katawan na nagpapasikip ng ugat ng dugo para mas maluwag ang daloy ng dugo.",
+      "howToTake": [
+        "Inumin ang eksaktong dose na nireseta ng doktor sa parehong oras araw-araw.",
+        "Puwedeng inumin nang may pagkain o wala.",
+        "Ituloy ang pag-inom araw-araw kahit maayos ang pakiramdam. Huwag itigil nang walang payo ng doktor.",
+        "Kung ikaw ay buntis o nagpaplanong magbuntis, sabihin agad sa doktor—maaaring makasama ang Losartan sa sanggol sa sinapupunan."
+      ],
+      "urgentWarnings": [
+        "Pamamaga ng mukha, labi, dila, o lalamunan, o hirap sa paghinga.",
+        "Pagkahimatay, matinding pagkahilo, o sobrang panghihina.",
+        "Palatandaan ng sobrang taas na potassium: biglaang panghihina ng kalamnan, mabagal o hindi regular na tibok ng puso, o pananakit ng dibdib.",
+        "Sobrang kaunti o walang pag-ihi, o biglaang matinding pamamaga ng mga binti."
+      ],
+      "whenToSeeDoctor": [
+        "Tuloy-tuloy na pagkahilo.",
+        "Matinding pagsusuka o pagtatae (ang dehydration ay puwedeng magpababa nang sobra sa BP mo).",
+        "Kung nalaman mong buntis ka.",
+        "Kung mataas pa rin ang blood pressure mo sa target ng doktor."
+      ],
+      "commonSideEffects": [
+        "Bahagyang pagkahilo, lalo na sa unang mga araw o kapag biglang tumayo.",
+        "Pakiramdam na pagod.",
+        "Bahagyang pananakit ng likod o baradong ilong."
+      ],
+      "foodAndMineralCautions": [
+        "Paalala sa Potassium: Puwedeng itaas ng Losartan ang potassium sa dugo. HUWAG uminom ng potassium supplement o gumamit ng potassium salt substitute maliban kung pinayo mismo ng doktor mo.",
+        "Bawasan ang sobrang alat (sodium) at pumunta sa mga lab test na pinapagawa ng doktor para ma-check ang potassium at kidneys mo."
+      ],
+      "mythFactChecks": [
+        {
+          "claim": "Sabi sa Facebook Reel: \"Nakakasira daw ng kidney ang maintenance tulad ng Losartan—lumipat na lang sa herbal capsule.\"",
+          "fact": "Ang hindi kontroladong high blood ang pangunahing nakakasira ng kidney. Kapag nireseta at sinusubaybayan ng doktor, ang Losartan ay nakakatulong pa ngang protektahan ang kidney. Huwag basta lumipat sa herbal nang walang payo ng doktor."
+        }
+      ]
+    }
+  }
+}
