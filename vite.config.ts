@@ -4,12 +4,21 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'anatomy-body.jpg'],
+      includeAssets: ['icon.svg', 'anatomy-body.jpg', 'anatomy-fullbody.jpg'],
       manifest: {
         name: 'Clarimed — Medicine Companion',
         short_name: 'Clarimed',

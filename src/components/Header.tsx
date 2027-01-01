@@ -33,7 +33,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#C9C8C9]/50 bg-[#F0F0F0]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3.5">
         <div className="flex items-center gap-4">
           <Link
             to="/search"

@@ -65,10 +65,10 @@ export function MedicinePage({ locale }: MedicinePageProps) {
   };
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[390px_1fr]">
-        {/* LEFT: Sticky Bright Studio 3D Body Pedestal */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
+    <main className="mx-auto max-w-[1400px] px-4 py-4 sm:py-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(440px,46%)_1fr]">
+        {/* LEFT: Full-Height Sticky 3D Medical Anatomy Stage */}
+        <div className="lg:sticky lg:top-20 lg:self-start">
           <BodyViewport medicine={medicine} locale={locale} />
         </div>
 
