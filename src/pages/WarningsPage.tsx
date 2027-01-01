@@ -5,17 +5,24 @@ import { findMedicineById } from '../../data/medicines';
 import { SafetyBanner } from '../components/SafetyBanner';
 import { ReviewBadge } from '../components/ReviewBadge';
 import { BodyViewport } from '../components/BodyViewport';
+import { ProfileSafetyCallouts } from '../components/ProfileSafetyCallouts';
 import { AlertTriangleIcon, ArrowLeftIcon, CheckCircleIcon } from '../components/Icons';
-import type { SupportedLocale } from '../types/medicine';
+import type { BodyProfile, SupportedLocale } from '../types/medicine';
 
 interface WarningsPageProps {
   locale: SupportedLocale;
+  profile: BodyProfile;
+  onChangeProfile: (next: BodyProfile) => void;
 }
 
 type WarningFilter = 'all' | 'urgent' | 'doctor' | 'common';
 type SelfCheckAnswer = null | 'yes' | 'no';
 
-export function WarningsPage({ locale }: WarningsPageProps) {
+export function WarningsPage({
+  locale,
+  profile,
+  onChangeProfile,
+}: WarningsPageProps) {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const [filter, setFilter] = useState<WarningFilter>('all');
@@ -47,7 +54,13 @@ export function WarningsPage({ locale }: WarningsPageProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(440px,46%)_1fr]">
         {/* LEFT: Full-Height Sticky 3D Medical Anatomy Stage */}
         <div className="order-2 lg:order-1 lg:sticky lg:top-20 lg:self-start">
-          <BodyViewport medicine={medicine} locale={locale} mode="warnings" />
+          <BodyViewport
+            medicine={medicine}
+            locale={locale}
+            profile={profile}
+            onChangeProfile={onChangeProfile}
+            mode="warnings"
+          />
         </div>
 
         {/* RIGHT: Crystal-Clear Warnings & Self-Check */}
@@ -221,6 +234,12 @@ export function WarningsPage({ locale }: WarningsPageProps) {
               </ul>
             </section>
           )}
+
+          <ProfileSafetyCallouts
+            medicine={medicine}
+            profile={profile}
+            locale={locale}
+          />
 
           <SafetyBanner />
           <ReviewBadge medicine={medicine} />

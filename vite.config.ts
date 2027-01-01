@@ -18,7 +18,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'anatomy-body.jpg', 'anatomy-fullbody.jpg'],
+      includeAssets: ['icon.svg', 'anatomy-fullbody.jpg'],
       manifest: {
         name: 'Clarimed — Medicine Companion',
         short_name: 'Clarimed',
@@ -38,7 +38,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,json,jpg}'],
+        globPatterns: ['**/*.{js,css,html,svg,json}'],
       },
     }),
   ],

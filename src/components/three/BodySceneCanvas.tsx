@@ -1,28 +1,46 @@
 import {
   Component,
   forwardRef,
+  Suspense,
   useImperativeHandle,
   useRef,
+  useState,
   type ErrorInfo,
   type ReactNode,
 } from 'react';
-import { Canvas, useLoader, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import {
+  DEFAULT_ANCHORS,
+  RealAnatomyGlbScene,
+  type AnatomyAnchors,
+  type AnatomyLayers,
+} from './RealAnatomyGlbScene';
 import { MedicineSimulation3D } from './MedicineSimulation3D';
-import type { MedicineSimulationConfig } from '../../data/simulations';
+import type { BodyProfile } from '../../types/medicine';
+import type {
+  MedicineSimulationConfig,
+  OrganKey,
+  SimulationStageId,
+} from '../../data/simulations';
 
 export interface BodySceneHandle {
   zoomIn: () => void;
   zoomOut: () => void;
   resetCamera: () => void;
+  focusOrgan: (organ: OrganKey) => void;
 }
 
 interface BodySceneCanvasProps {
+  profile: BodyProfile;
+  layers: AnatomyLayers;
+  onSelectOrgan: (organ: OrganKey) => void;
   simConfig: MedicineSimulationConfig;
   simActive: boolean;
   simProgress: number;
+  activeStage: SimulationStageId | null;
 }
 
 interface ErrorBoundaryState {
@@ -40,7 +58,7 @@ class WebGLErrorBoundary extends Component<
   }
 
   componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Fallback to static image if WebGL is disabled
+    // Graceful static fallback if WebGL is unavailable
   }
 
   render() {
@@ -59,42 +77,76 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
-function FullBodyAnatomyStage() {
-  const texture = useLoader(THREE.TextureLoader, '/anatomy-fullbody.jpg');
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
-
-  return (
-    <mesh position={[0, 0, 0]}>
-      <planeGeometry args={[2.15, 3.82]} />
-      <meshBasicMaterial map={texture} toneMapped={false} />
-    </mesh>
-  );
-}
-
-const CameraController = forwardRef<BodySceneHandle>((_, ref) => {
+const CameraController = forwardRef<
+  BodySceneHandle,
+  { anchors: AnatomyAnchors }
+>(function CameraController({ anchors }, ref) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
 
+  // Smooth animated camera glide target for deep organ zoom
+  const glideRef = useRef<{
+    camPos: THREE.Vector3;
+    target: THREE.Vector3;
+  } | null>(null);
+
+  useFrame(() => {
+    const glide = glideRef.current;
+    const ctrl = controlsRef.current;
+    if (!glide || !ctrl) return;
+
+    camera.position.lerp(glide.camPos, 0.12);
+    ctrl.target.lerp(glide.target, 0.12);
+    ctrl.update();
+
+    if (
+      camera.position.distanceTo(glide.camPos) < 0.015 &&
+      ctrl.target.distanceTo(glide.target) < 0.015
+    ) {
+      glideRef.current = null;
+    }
+  });
+
   useImperativeHandle(ref, () => ({
     zoomIn: () => {
-      camera.position.multiplyScalar(0.84);
-      if (camera.position.length() < 2.2) {
-        camera.position.setLength(2.2);
-      }
-      controlsRef.current?.update();
+      glideRef.current = null;
+      const ctrl = controlsRef.current;
+      if (!ctrl) return;
+      const offset = camera.position.clone().sub(ctrl.target);
+      offset.multiplyScalar(0.75);
+      if (offset.length() < 0.35) offset.setLength(0.35);
+      camera.position.copy(ctrl.target).add(offset);
+      ctrl.update();
     },
     zoomOut: () => {
-      camera.position.multiplyScalar(1.18);
-      if (camera.position.length() > 6.2) {
-        camera.position.setLength(6.2);
-      }
-      controlsRef.current?.update();
+      glideRef.current = null;
+      const ctrl = controlsRef.current;
+      if (!ctrl) return;
+      const offset = camera.position.clone().sub(ctrl.target);
+      offset.multiplyScalar(1.3);
+      if (offset.length() > 7.0) offset.setLength(7.0);
+      camera.position.copy(ctrl.target).add(offset);
+      ctrl.update();
     },
     resetCamera: () => {
-      camera.position.set(0, 0, 4.9);
-      controlsRef.current?.target.set(0, 0, 0);
-      controlsRef.current?.update();
+      glideRef.current = {
+        camPos: new THREE.Vector3(0, 0.05, 4.6),
+        target: new THREE.Vector3(0, 0, 0),
+      };
+    },
+    focusOrgan: (organ: OrganKey) => {
+      const pos =
+        organ === 'heart'
+          ? anchors.heart
+          : organ === 'kidneys'
+            ? anchors.kidneys
+            : anchors.vessels;
+      const dist = organ === 'vessels' ? 1.85 : 0.95;
+      const target = new THREE.Vector3(...pos);
+      const camPos = target
+        .clone()
+        .add(new THREE.Vector3(organ === 'kidneys' ? 0.25 : 0.12, 0.08, dist));
+      glideRef.current = { camPos, target };
     },
   }));
 
@@ -102,42 +154,82 @@ const CameraController = forwardRef<BodySceneHandle>((_, ref) => {
     <OrbitControls
       ref={controlsRef}
       enableDamping
-      dampingFactor={0.08}
+      dampingFactor={0.06}
+      rotateSpeed={0.85}
+      zoomSpeed={0.95}
+      panSpeed={0.85}
       enablePan
-      minDistance={2.2}
-      maxDistance={6.2}
-      minAzimuthAngle={-Math.PI / 5.5}
-      maxAzimuthAngle={Math.PI / 5.5}
-      minPolarAngle={Math.PI / 2.6}
-      maxPolarAngle={Math.PI / 1.65}
+      minDistance={0.35}
+      maxDistance={7.0}
+      minPolarAngle={0.12}
+      maxPolarAngle={Math.PI - 0.12}
+      onStart={() => {
+        // Immediately yield control to user drag/zoom
+        glideRef.current = null;
+      }}
       target={[0, 0, 0]}
     />
   );
 });
 
 export const BodySceneCanvas = forwardRef<BodySceneHandle, BodySceneCanvasProps>(
-  function BodySceneCanvas({ simConfig, simActive, simProgress }, ref) {
+  function BodySceneCanvas(
+    {
+      profile,
+      layers,
+      onSelectOrgan,
+      simConfig,
+      simActive,
+      simProgress,
+      activeStage,
+    },
+    ref
+  ) {
+    const [anchors, setAnchors] = useState<AnatomyAnchors>(DEFAULT_ANCHORS);
+    const isEffectActive =
+      simActive && (activeStage === 'circulate' || activeStage === 'react');
+
     return (
       <WebGLErrorBoundary>
         <Canvas
-          camera={{ position: [0, 0, 4.9], fov: 44 }}
+          camera={{ position: [0, 0.05, 4.6], fov: 44 }}
           dpr={[1, 2]}
           className="h-full w-full cursor-grab active:cursor-grabbing"
         >
           <color attach="background" args={['#F0F0F0']} />
-          <ambientLight intensity={0.95} />
-          <directionalLight position={[3, 5, 6]} intensity={1.3} />
-          <directionalLight position={[-3, 2, 4]} intensity={0.6} color="#e0f2fe" />
+          <ambientLight intensity={0.9} />
+          <directionalLight position={[4, 6, 5]} intensity={1.3} />
+          <directionalLight position={[-4, 3, -4]} intensity={0.65} color="#dbeafe" />
+          <pointLight position={[0, 1, 2.5]} intensity={0.35} />
 
-          <FullBodyAnatomyStage />
+          <Suspense fallback={null}>
+            <RealAnatomyGlbScene
+              profile={profile}
+              layers={layers}
+              onSelectOrgan={onSelectOrgan}
+              onAnchorsReady={setAnchors}
+              vasodilationActive={isEffectActive && simConfig.effects.vasodilation}
+              heartCalmActive={isEffectActive && simConfig.effects.heartCalm}
+              kidneyFlushActive={isEffectActive && simConfig.effects.kidneyFlush}
+            />
+          </Suspense>
 
           <MedicineSimulation3D
             config={simConfig}
+            anchors={anchors}
             progress={simProgress}
             active={simActive}
           />
 
-          <CameraController ref={ref} />
+          <ContactShadows
+            position={[0, -1.64, 0]}
+            opacity={0.28}
+            scale={3.4}
+            blur={2.4}
+            far={2.6}
+          />
+
+          <CameraController ref={ref} anchors={anchors} />
         </Canvas>
       </WebGLErrorBoundary>
     );

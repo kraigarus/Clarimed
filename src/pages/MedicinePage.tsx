@@ -7,6 +7,7 @@ import { SafetyBanner } from '../components/SafetyBanner';
 import { InteractionNotice } from '../components/InteractionNotice';
 import { ReviewBadge } from '../components/ReviewBadge';
 import { BodyViewport } from '../components/BodyViewport';
+import { ProfileSafetyCallouts } from '../components/ProfileSafetyCallouts';
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
@@ -14,13 +15,19 @@ import {
   CheckCircleIcon,
   ChevronDownIcon,
 } from '../components/Icons';
-import type { SupportedLocale } from '../types/medicine';
+import type { BodyProfile, SupportedLocale } from '../types/medicine';
 
 interface MedicinePageProps {
   locale: SupportedLocale;
+  profile: BodyProfile;
+  onChangeProfile: (next: BodyProfile) => void;
 }
 
-export function MedicinePage({ locale }: MedicinePageProps) {
+export function MedicinePage({
+  locale,
+  profile,
+  onChangeProfile,
+}: MedicinePageProps) {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const medicine = id ? findMedicineById(id) : undefined;
@@ -69,7 +76,12 @@ export function MedicinePage({ locale }: MedicinePageProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(440px,46%)_1fr]">
         {/* LEFT: Full-Height Sticky 3D Medical Anatomy Stage */}
         <div className="lg:sticky lg:top-20 lg:self-start">
-          <BodyViewport medicine={medicine} locale={locale} />
+          <BodyViewport
+            medicine={medicine}
+            locale={locale}
+            profile={profile}
+            onChangeProfile={onChangeProfile}
+          />
         </div>
 
         {/* RIGHT: Clean White Bento Medicine Guide */}
@@ -167,6 +179,13 @@ export function MedicinePage({ locale }: MedicinePageProps) {
             </div>
             <ArrowRightIcon className="h-6 w-6 shrink-0" />
           </Link>
+
+          {/* Pharmacist-Reviewed Questions to Ask Your Doctor (based on optional profile) */}
+          <ProfileSafetyCallouts
+            medicine={medicine}
+            profile={profile}
+            locale={locale}
+          />
 
           {/* Purpose & How It Works */}
           <section

@@ -7,15 +7,17 @@ import { db } from '../db/clarimedDb';
 import { InteractionNotice } from '../components/InteractionNotice';
 import { BodyViewport } from '../components/BodyViewport';
 import { AlertTriangleIcon, ArrowRightIcon, PillIcon, SearchIcon } from '../components/Icons';
-import type { MedicineRecord, SupportedLocale } from '../types/medicine';
+import type { BodyProfile, MedicineRecord, SupportedLocale } from '../types/medicine';
 
 type FilterType = 'all' | 'single' | 'combo';
 
 interface SearchPageProps {
   locale: SupportedLocale;
+  profile: BodyProfile;
+  onChangeProfile: (next: BodyProfile) => void;
 }
 
-export function SearchPage({ locale }: SearchPageProps) {
+export function SearchPage({ locale, profile, onChangeProfile }: SearchPageProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterType>('all');
@@ -47,7 +49,12 @@ export function SearchPage({ locale }: SearchPageProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(440px,46%)_1fr]">
         {/* LEFT HERO STAGE: Full-Height 3D Medical Anatomy Stage */}
         <div className="order-2 lg:order-1 lg:sticky lg:top-20 lg:self-start">
-          <BodyViewport medicine={activePreview} locale={locale} />
+          <BodyViewport
+            medicine={activePreview}
+            locale={locale}
+            profile={profile}
+            onChangeProfile={onChangeProfile}
+          />
         </div>
 
         {/* RIGHT BENTO: Search, Filters & Medicine Cards */}

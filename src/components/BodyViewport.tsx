@@ -4,8 +4,14 @@ import {
   type OrganKey,
   type SimulationStageId,
 } from '../data/simulations';
+import { BodyProfileDrawer } from './BodyProfileDrawer';
 import type { BodySceneHandle } from './three/BodySceneCanvas';
-import type { MedicineRecord, SupportedLocale } from '../types/medicine';
+import type { AnatomyLayers } from './three/RealAnatomyGlbScene';
+import type {
+  BodyProfile,
+  MedicineRecord,
+  SupportedLocale,
+} from '../types/medicine';
 
 const BodySceneCanvas = lazy(() =>
   import('./three/BodySceneCanvas').then((m) => ({
@@ -103,6 +109,8 @@ const ORGAN_DATA: Record<string, Record<OrganKey, OrganDetail>> = {
 interface BodyViewportProps {
   medicine?: MedicineRecord;
   locale: SupportedLocale;
+  profile: BodyProfile;
+  onChangeProfile: (next: BodyProfile) => void;
   mode?: 'mechanism' | 'warnings';
 }
 
@@ -118,10 +126,19 @@ function progressToStage(progress: number): SimulationStageId {
 export function BodyViewport({
   medicine,
   locale,
+  profile,
+  onChangeProfile,
   mode = 'mechanism',
 }: BodyViewportProps) {
   const sceneRef = useRef<BodySceneHandle>(null);
   const [selectedOrgan, setSelectedOrgan] = useState<OrganKey>('heart');
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [layers, setLayers] = useState<AnatomyLayers>({
+    skin: true,
+    vessels: true,
+    heart: true,
+    kidneys: true,
+  });
 
   // Simulation state (on-demand; calm on Warnings Page)
   const [simPlaying, setSimPlaying] = useState(false);
@@ -141,6 +158,10 @@ export function BodyViewport({
     ? simConfig.stages.find((s) => s.id === activeStageId) ?? simConfig.stages[0]
     : null;
   const currentOrgan = activeMap[selectedOrgan];
+
+  const monitorKidneys =
+    profile.conditions.includes('kidney_disease') ||
+    profile.conditions.includes('diabetes');
 
   useEffect(() => {
     setSimPlaying(false);
@@ -177,6 +198,17 @@ export function BodyViewport({
     }
   }, [currentStage?.focusOrgan]);
 
+  const handleFocusOrgan = (organ: OrganKey) => {
+    setSimActive(false);
+    setSimPlaying(false);
+    setSelectedOrgan(organ);
+    sceneRef.current?.focusOrgan(organ);
+  };
+
+  const toggleLayer = (key: keyof AnatomyLayers) => {
+    setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const handlePlayToggle = () => {
     if (simPlaying) {
       setSimPlaying(false);
@@ -185,6 +217,7 @@ export function BodyViewport({
     if (simProgress >= 1) setSimProgress(0);
     setSimActive(true);
     setSimPlaying(true);
+    sceneRef.current?.resetCamera();
   };
 
   const handleJumpStage = (stageIndex: number) => {
@@ -201,59 +234,113 @@ export function BodyViewport({
 
   return (
     <section
-      aria-label="Unified full-body 3D medicine simulation viewer"
+      aria-label="True all-angle 3D medical anatomy viewer"
       className="flex flex-col justify-between rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-[#C9C8C9]/50 lg:h-[calc(100vh-6rem)]"
     >
-      {/* Clean Single-Model Header Bar */}
+      {/* Top Bar: Profile Toggle + Real 3D Layer Toggles */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <div>
-          <span className="text-sm font-extrabold text-[#111827]">
-            {medicine ? medicine.genericName : 'Clarimed'}
+        <button
+          type="button"
+          onClick={() => setProfileOpen((o) => !o)}
+          aria-expanded={profileOpen}
+          style={{ minHeight: '36px' }}
+          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+            profileOpen
+              ? 'bg-[#1A74FB] text-white'
+              : 'bg-[#F0F0F0] text-[#111827] hover:bg-[#e5e5e5]'
+          }`}
+        >
+          <span>
+            {locale === 'fil' ? 'My Body:' : 'My Body:'}{' '}
+            {profile.sex === 'female' ? 'F' : 'M'} · {profile.age}y ·{' '}
+            {profile.heightCm}cm · {profile.weightKg}kg
           </span>
-          <span className="ml-2 text-xs font-medium text-[#6B7280]">
-            {locale === 'fil' ? 'Full-Body 3D Guide' : 'Full-Body 3D Guide'}
-          </span>
-        </div>
+        </button>
 
-        <span className="rounded-full bg-[#F0F0F0] px-3 py-1 text-xs font-bold text-[#6B7280]">
-          {locale === 'fil' ? 'I-drag at I-zoom' : 'Drag & Zoom'}
-        </span>
+        <div role="group" aria-label="3D anatomy layers" className="flex flex-wrap gap-1">
+          {(
+            [
+              { key: 'skin', en: 'Body', fil: 'Katawan' },
+              { key: 'vessels', en: 'Vessels', fil: 'Ugat' },
+              { key: 'heart', en: 'Heart', fil: 'Puso' },
+              { key: 'kidneys', en: 'Kidneys', fil: 'Kidneys' },
+            ] as const
+          ).map((l) => (
+            <button
+              key={l.key}
+              type="button"
+              onClick={() => toggleLayer(l.key)}
+              aria-pressed={layers[l.key]}
+              style={{ minHeight: '30px' }}
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
+                layers[l.key]
+                  ? 'bg-[#1A74FB]/15 text-[#1A74FB]'
+                  : 'bg-[#F0F0F0] text-[#6B7280]'
+              }`}
+            >
+              {l[locale]}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* UNIFIED FULL-HEIGHT 3D BODY STAGE (No floating circles!) */}
-      <div className="relative min-h-[430px] flex-1 overflow-hidden rounded-3xl bg-[#F0F0F0] ring-1 ring-[#C9C8C9]/45">
+      {/* Collapsible On-Device Body Profile Personalizer */}
+      {profileOpen && (
+        <BodyProfileDrawer
+          profile={profile}
+          locale={locale}
+          onChange={onChangeProfile}
+          onClose={() => setProfileOpen(false)}
+        />
+      )}
+
+      {/* TRUE ALL-ANGLE 3D GLB ANATOMY STAGE */}
+      <div className="relative min-h-[380px] flex-1 overflow-hidden rounded-3xl bg-[#F0F0F0] ring-1 ring-[#C9C8C9]/45">
         <Suspense
           fallback={
-            <div className="flex h-full w-full items-center justify-center bg-[#F0F0F0] p-2">
-              <img
-                src="/anatomy-fullbody.jpg"
-                alt="Loading full-body 3D anatomy"
-                className="h-full w-full object-contain"
-              />
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F0F0F0] text-sm font-semibold text-[#6B7280]">
+              <span>
+                {locale === 'fil'
+                  ? 'Nilo-load ang real 3D anatomy model…'
+                  : 'Loading real 3D medical anatomy…'}
+              </span>
             </div>
           }
         >
           <BodySceneCanvas
             ref={sceneRef}
+            profile={profile}
+            layers={layers}
+            onSelectOrgan={handleFocusOrgan}
             simConfig={simConfig}
             simActive={simActive}
             simProgress={simProgress}
+            activeStage={activeStageId}
           />
         </Suspense>
 
-        {/* Live Time Badge during simulation */}
-        {currentStage && (
-          <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-2xl bg-white/95 px-3.5 py-2 shadow-sm ring-1 ring-[#C9C8C9]/60 backdrop-blur-xs">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#1A74FB]">
-              {currentStage.timeLabel[locale]}
-            </span>
-            <span className="block text-xs font-extrabold text-[#111827]">
-              {currentStage.bodyMetric[locale]}
-            </span>
-          </div>
-        )}
+        {/* Live Time & Condition Status Badges */}
+        <div className="pointer-events-none absolute left-3 top-3 z-20 space-y-1.5">
+          {currentStage && (
+            <div className="rounded-2xl bg-white/95 px-3.5 py-2 shadow-sm ring-1 ring-[#C9C8C9]/60 backdrop-blur-xs">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#1A74FB]">
+                {currentStage.timeLabel[locale]}
+              </span>
+              <span className="block text-xs font-extrabold text-[#111827]">
+                {currentStage.bodyMetric[locale]}
+              </span>
+            </div>
+          )}
+          {monitorKidneys && (
+            <div className="rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-1.5 text-[11px] font-bold text-amber-900 shadow-xs">
+              {locale === 'fil'
+                ? 'Kidneys: I-monitor kasama ng doktor'
+                : 'Kidneys: Monitor with doctor'}
+            </div>
+          )}
+        </div>
 
-        {/* Right Floating Zoom Toolbar */}
+        {/* Right Floating Deep-Zoom Toolbar */}
         <div
           role="group"
           aria-label="Viewer zoom controls"
@@ -280,7 +367,7 @@ export function BodyViewport({
           <button
             type="button"
             onClick={() => sceneRef.current?.resetCamera()}
-            aria-label="Reset view"
+            aria-label="Reset full-body view"
             style={{ minHeight: '34px' }}
             className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F0F0] text-[11px] font-extrabold text-[#374151] hover:bg-[#e5e5e5]"
           >
@@ -289,7 +376,7 @@ export function BodyViewport({
         </div>
       </div>
 
-      {/* Bottom Time-Based Medicine Simulation Controls & Live Caption */}
+      {/* Bottom Time-Based Medicine Simulation Controls & Deep-Zoom Organ Pills */}
       <div className="mt-3 space-y-2.5">
         {!isWarningMode && (
           <div className="rounded-2xl bg-[#F8F9FA] p-3 ring-1 ring-[#C9C8C9]/45">
@@ -316,16 +403,13 @@ export function BodyViewport({
                 </span>
               </button>
 
+              {/* Click any organ pill to deep-zoom straight to that real 3D organ! */}
               <div className="flex items-center gap-1.5">
                 {(['heart', 'vessels', 'kidneys'] as OrganKey[]).map((k) => (
                   <button
                     key={k}
                     type="button"
-                    onClick={() => {
-                      setSimActive(false);
-                      setSimPlaying(false);
-                      setSelectedOrgan(k);
-                    }}
+                    onClick={() => handleFocusOrgan(k)}
                     style={{ minHeight: '32px' }}
                     className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
                       !simActive && selectedOrgan === k
@@ -349,7 +433,6 @@ export function BodyViewport({
               </div>
             </div>
 
-            {/* Interactive Time Scrubber */}
             <input
               type="range"
               min={0}
@@ -361,11 +444,10 @@ export function BodyViewport({
                 setSimProgress(Number(e.target.value) / 100);
               }}
               aria-label="Simulation timeline over 24 hours"
-              style={{ minHeight: '24px' }}
+              style={{ minHeight: '22px' }}
               className="mt-2.5 w-full cursor-pointer accent-[#1A74FB]"
             />
 
-            {/* 4 Time-Based Milestones */}
             <div className="mt-1.5 grid grid-cols-4 gap-1.5">
               {simConfig.stages.map((stage, idx) => {
                 const isCurrent = activeStageId === stage.id;
@@ -397,7 +479,7 @@ export function BodyViewport({
           </div>
         )}
 
-        {/* Concise Live Caption */}
+        {/* Concise Live Caption + CC BY 4.0 Attribution */}
         <div className="rounded-2xl border border-[#C9C8C9]/45 bg-white px-4 py-3">
           {currentStage ? (
             <p className="text-sm leading-snug text-[#111827]">
@@ -418,6 +500,9 @@ export function BodyViewport({
               {currentOrgan.effect[locale]}
             </p>
           )}
+          <p className="mt-1.5 text-[10px] text-[#A0A0A0]">
+            3D Reference Anatomy: NIH HuBMAP Human Reference Atlas (CC BY 4.0) · Drag anywhere to orbit, scroll to deep-zoom.
+          </p>
         </div>
       </div>
     </section>

@@ -14,6 +14,21 @@
     "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
     "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
   ],
+  "profileSafetyNotes": [
+    {
+      "id": "amlodipine-senior-dizziness",
+      "appliesTo": { "minAge": 65 },
+      "severity": "caution",
+      "title": {
+        "en": "Question to ask your doctor (Age 65+): Standing up safely",
+        "fil": "Tanong sa doktor (Edad 65+): Pag-iingat sa pagkahilo"
+      },
+      "body": {
+        "en": "Older adults may feel lightheaded more easily when blood pressure drops. Ask your doctor about standing up slowly and monitoring for ankle swelling.",
+        "fil": "Mas madaling mahilo ang mga nakatatanda kapag bumababa ang blood pressure. Magtanong sa doktor tungkol sa dahan-dahang pagtayo at pag-check ng pamamaga ng paa."
+      }
+    }
+  ],
   "content": {
     "en": {
       "purpose": "Amlodipine lowers high blood pressure. Keeping your blood pressure under control helps protect your heart, brain, and kidneys.",

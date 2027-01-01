@@ -1,5 +1,33 @@
 export type ReviewStatus = 'draft' | 'approved';
 export type SupportedLocale = 'en' | 'fil';
+export type BiologicalSex = 'male' | 'female';
+export type HealthCondition =
+  | 'hypertension'
+  | 'diabetes'
+  | 'kidney_disease'
+  | 'gout'
+  | 'pregnant_or_breastfeeding';
+
+export interface BodyProfile {
+  sex: BiologicalSex;
+  age: number; // 18..90
+  heightCm: number; // 135..210
+  weightKg: number; // 38..160
+  conditions: HealthCondition[];
+}
+
+export interface ProfileSafetyNote {
+  id: string;
+  appliesTo: {
+    sex?: BiologicalSex;
+    minAge?: number;
+    maxAge?: number;
+    condition?: HealthCondition;
+  };
+  severity: 'urgent' | 'caution';
+  title: Record<SupportedLocale, string>;
+  body: Record<SupportedLocale, string>;
+}
 
 export interface MythFactCheck {
   claim: string;
@@ -30,5 +58,6 @@ export interface MedicineRecord {
   };
   lastReviewedDate: string; // YYYY-MM-DD
   sources: string[];
+  profileSafetyNotes?: ProfileSafetyNote[];
   content: Record<SupportedLocale, MedicineLocalizedContent>;
 }

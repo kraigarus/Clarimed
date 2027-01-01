@@ -14,6 +14,73 @@
     "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
     "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
   ],
+  "profileSafetyNotes": [
+    {
+      "id": "losartan-pregnancy-urgent",
+      "appliesTo": { "condition": "pregnant_or_breastfeeding" },
+      "severity": "urgent",
+      "title": {
+        "en": "Urgent question for your doctor: Pregnancy & Breastfeeding",
+        "fil": "Mahalagang tanong agad sa doktor: Pagbubuntis at Pagpapasuso"
+      },
+      "body": {
+        "en": "Losartan can harm an unborn baby. Contact your doctor right away to review your prescription if you are pregnant, planning pregnancy, or breastfeeding.",
+        "fil": "Maaaring makasama ang Losartan sa sanggol sa sinapupunan. Makipag-ugnayan agad sa iyong doktor kung ikaw ay buntis, nagpaplanong magbuntis, o nagpapasuso."
+      }
+    },
+    {
+      "id": "losartan-female-childbearing",
+      "appliesTo": { "sex": "female", "minAge": 18, "maxAge": 50 },
+      "severity": "caution",
+      "title": {
+        "en": "Reminder to discuss with your doctor: Pregnancy planning",
+        "fil": "Paalala na itanong sa doktor: Kung may planong magbuntis"
+      },
+      "body": {
+        "en": "Because Losartan is not safe during pregnancy, tell your doctor immediately if you become pregnant or plan to become pregnant.",
+        "fil": "Hindi ligtas ang Losartan sa pagbubuntis—sabihin agad sa doktor kung ikaw ay buntis o nagpaplanong magbuntis."
+      }
+    },
+    {
+      "id": "losartan-kidney-labs",
+      "appliesTo": { "condition": "kidney_disease" },
+      "severity": "caution",
+      "title": {
+        "en": "Question for your doctor: Kidney & potassium lab checks",
+        "fil": "Tanong sa doktor: Pag-check ng kidney at potassium labs"
+      },
+      "body": {
+        "en": "Ask your doctor how often you should check your kidney function (creatinine) and blood potassium while taking Losartan.",
+        "fil": "Itanong sa doktor kung gaano kadalas dapat i-check ang iyong kidney function (creatinine) at potassium sa dugo habang umiinom ng Losartan."
+      }
+    },
+    {
+      "id": "losartan-diabetes-kidney",
+      "appliesTo": { "condition": "diabetes" },
+      "severity": "caution",
+      "title": {
+        "en": "Question for your doctor: Protecting kidneys with diabetes",
+        "fil": "Tanong sa doktor: Pangangalaga sa kidney kapag may diabetes"
+      },
+      "body": {
+        "en": "Losartan is often used to help protect kidneys in people with diabetes and high blood pressure. Ask your doctor what regular lab tests you need.",
+        "fil": "Madalas nakakatulong ang Losartan na protektahan ang kidneys ng may diabetes at high blood. Itanong sa doktor kung anong regular na lab tests ang kailangan mo."
+      }
+    },
+    {
+      "id": "losartan-senior-dizziness",
+      "appliesTo": { "minAge": 65 },
+      "severity": "caution",
+      "title": {
+        "en": "Question to ask your doctor (Age 65+): Preventing dizziness",
+        "fil": "Tanong sa doktor (Edad 65+): Pag-iwas sa pagkahilo"
+      },
+      "body": {
+        "en": "Stand up slowly from sitting or lying down to reduce dizziness and falls. Tell your doctor if you feel faint.",
+        "fil": "Tumayo nang dahan-dahan mula sa pagkakaupo o pagkakahiga para makaiwas sa pagkahilo. Sabihin sa doktor kung pakiramdam mo ay mahihimatay ka."
+      }
+    }
+  ],
   "content": {
     "en": {
       "purpose": "Losartan lowers high blood pressure and helps protect your heart and kidneys.",
