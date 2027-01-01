@@ -1,5 +1,7 @@
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafetyBanner } from '../components/SafetyBanner';
+import { ArrowRightIcon, CheckCircleIcon } from '../components/Icons';
 import type { SupportedLocale } from '../types/medicine';
 
 interface WelcomePageProps {
@@ -14,74 +16,114 @@ export function WelcomePage({
   onAcceptDisclaimer,
 }: WelcomePageProps) {
   const { t } = useTranslation();
+  const [checked, setChecked] = useState(false);
+  const checkboxId = useId();
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-900 text-2xl font-extrabold text-white"
-          >
-            +
-          </span>
-          <div>
-            <h1 className="text-2xl font-extrabold text-teal-950">
-              {t('appName')}
-            </h1>
-            <p className="text-base text-slate-700">{t('tagline')}</p>
+    <main className="mx-auto flex min-h-screen max-w-2xl items-center px-4 py-8">
+      <div className="studio-card w-full overflow-hidden rounded-[2rem]">
+        {/* Clean Bright Medical Header */}
+        <div className="border-b border-[#F0F0F0] bg-white px-6 py-7 sm:px-8">
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1A74FB] text-2xl font-black text-white shadow-sm">
+              C+
+            </span>
+            <div>
+              <h1 className="text-2xl font-black tracking-tight text-[#111827] sm:text-3xl">
+                {t('appName')}
+              </h1>
+              <p className="mt-0.5 text-base text-[#6B7280]">{t('tagline')}</p>
+            </div>
           </div>
         </div>
 
-        <section className="mt-7">
-          <h2 className="text-lg font-bold text-slate-900">
-            {t('welcome.heading')}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            {t('welcome.subheading')}
-          </p>
+        <div className="space-y-6 bg-[#FAFAFA] p-6 sm:p-8">
+          {/* Interactive Language Cards */}
+          <section>
+            <h2 className="text-lg font-bold text-[#111827]">
+              {t('welcome.heading')}
+            </h2>
+            <p className="mt-0.5 text-sm text-[#6B7280]">
+              {t('welcome.subheading')}
+            </p>
 
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => void onChangeLocale('en')}
-              aria-pressed={locale === 'en'}
-              className={`rounded-xl border-2 px-4 py-3 text-base font-bold ${
-                locale === 'en'
-                  ? 'border-teal-900 bg-teal-900 text-white'
-                  : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => void onChangeLocale('fil')}
-              aria-pressed={locale === 'fil'}
-              className={`rounded-xl border-2 px-4 py-3 text-base font-bold ${
-                locale === 'fil'
-                  ? 'border-teal-900 bg-teal-900 text-white'
-                  : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
-              }`}
-            >
-              Filipino / Taglish
-            </button>
-          </div>
-        </section>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => void onChangeLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={`flex items-center justify-between rounded-2xl border-2 px-4 py-3.5 text-left transition-colors ${
+                  locale === 'en'
+                    ? 'border-[#1A74FB] bg-white text-[#111827] shadow-xs'
+                    : 'border-[#E5E7EB] bg-white/70 text-[#4B5563] hover:bg-white'
+                }`}
+              >
+                <div>
+                  <span className="block text-base font-bold">English</span>
+                  <span className="text-xs text-[#6B7280]">Plain clinical English</span>
+                </div>
+                {locale === 'en' && (
+                  <CheckCircleIcon className="h-6 w-6 shrink-0 text-[#1A74FB]" />
+                )}
+              </button>
 
-        <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => void onChangeLocale('fil')}
+                aria-pressed={locale === 'fil'}
+                className={`flex items-center justify-between rounded-2xl border-2 px-4 py-3.5 text-left transition-colors ${
+                  locale === 'fil'
+                    ? 'border-[#1A74FB] bg-white text-[#111827] shadow-xs'
+                    : 'border-[#E5E7EB] bg-white/70 text-[#4B5563] hover:bg-white'
+                }`}
+              >
+                <div>
+                  <span className="block text-base font-bold">Filipino / Taglish</span>
+                  <span className="text-xs text-[#6B7280]">Pang-araw-araw na Filipino</span>
+                </div>
+                {locale === 'fil' && (
+                  <CheckCircleIcon className="h-6 w-6 shrink-0 text-[#1A74FB]" />
+                )}
+              </button>
+            </div>
+          </section>
+
           <SafetyBanner />
+
+          {/* Interactive Acknowledgment Checkbox */}
+          <label
+            htmlFor={checkboxId}
+            className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-colors ${
+              checked
+                ? 'border-[#1A74FB] bg-white shadow-xs'
+                : 'border-[#E5E7EB] bg-white/70 hover:bg-white'
+            }`}
+          >
+            <input
+              id={checkboxId}
+              type="checkbox"
+              checked={checked}
+              onChange={(e) => setChecked(e.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0 rounded accent-[#1A74FB]"
+              style={{ minHeight: '20px' }}
+            />
+            <span className="text-base font-semibold text-[#111827]">
+              {t('welcome.acknowledgeCheckbox')}
+            </span>
+          </label>
+
+          <p className="text-sm text-[#6B7280]">{t('welcome.privacyNote')}</p>
+
+          <button
+            type="button"
+            disabled={!checked}
+            onClick={() => void onAcceptDisclaimer()}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1A74FB] px-6 py-4 text-lg font-bold text-white shadow-sm transition-colors hover:bg-[#1562d6] disabled:cursor-not-allowed disabled:bg-[#C9C8C9] disabled:text-white"
+          >
+            <span>{t('welcome.continueButton')}</span>
+            <ArrowRightIcon className="h-5 w-5" />
+          </button>
         </div>
-
-        <p className="mt-4 text-sm text-slate-600">{t('welcome.privacyNote')}</p>
-
-        <button
-          type="button"
-          onClick={() => void onAcceptDisclaimer()}
-          className="mt-6 w-full rounded-xl bg-teal-900 px-5 py-3.5 text-lg font-bold text-white hover:bg-teal-950"
-        >
-          {t('welcome.continueButton')}
-        </button>
       </div>
     </main>
   );

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { TrashIcon } from './Icons';
 import type { SupportedLocale } from '../types/medicine';
 
 interface HeaderProps {
@@ -17,63 +18,80 @@ export function Header({
   showClearData = true,
 }: HeaderProps) {
   const { t } = useTranslation();
+  const location = useLocation();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const openConfirm = () => {
-    dialogRef.current?.showModal();
-  };
-
-  const closeConfirm = () => {
-    dialogRef.current?.close();
-  };
+  const openConfirm = () => dialogRef.current?.showModal();
+  const closeConfirm = () => dialogRef.current?.close();
 
   const handleConfirmClear = async () => {
     closeConfirm();
     await onClearAllData();
   };
 
+  const isSearch = location.pathname === '/search';
+
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link
-          to="/search"
-          className="flex items-center gap-2 text-xl font-bold text-teal-900 no-underline"
-        >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-900 text-lg font-extrabold text-white"
+    <header className="sticky top-0 z-30 border-b border-[#C9C8C9]/50 bg-[#F0F0F0]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+        <div className="flex items-center gap-4">
+          <Link
+            to="/search"
+            className="flex items-center gap-2 text-xl font-black tracking-tight text-[#111827] no-underline"
           >
-            +
-          </span>
-          <span>{t('appName')}</span>
-        </Link>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg font-black text-[#111827] shadow-xs ring-1 ring-[#C9C8C9]/60">
+              C<span className="text-[#1A74FB]">+</span>
+            </span>
+            <span>{t('appName')}</span>
+          </Link>
+
+          {/* Reference-style top pill navigation */}
+          <nav aria-label="Primary" className="hidden items-center gap-1.5 sm:flex">
+            <Link
+              to="/search"
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                isSearch
+                  ? 'bg-white text-[#111827] shadow-xs ring-1 ring-[#C9C8C9]/50'
+                  : 'text-[#6B7280] hover:bg-white/60 hover:text-[#111827]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${
+                  isSearch ? 'bg-[#1A74FB]' : 'bg-[#C9C8C9]'
+                }`}
+              />
+              <span>{locale === 'fil' ? 'Mga Gamot' : 'My Medicines'}</span>
+            </Link>
+          </nav>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div
             role="group"
             aria-label={t('header.languageLabel')}
-            className="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5"
+            className="inline-flex rounded-full bg-white p-1 shadow-xs ring-1 ring-[#C9C8C9]/60"
           >
             <button
               type="button"
               onClick={() => void onChangeLocale('en')}
               aria-pressed={locale === 'en'}
-              className={`rounded-md px-3 py-1.5 text-sm font-semibold ${
+              className={`rounded-full px-3.5 py-1 text-sm font-semibold transition-colors duration-150 ${
                 locale === 'en'
-                  ? 'bg-teal-900 text-white'
-                  : 'text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#1A74FB] text-white'
+                  : 'text-[#6B7280] hover:text-[#111827]'
               }`}
             >
-              English
+              EN
             </button>
             <button
               type="button"
               onClick={() => void onChangeLocale('fil')}
               aria-pressed={locale === 'fil'}
-              className={`rounded-md px-3 py-1.5 text-sm font-semibold ${
+              className={`rounded-full px-3.5 py-1 text-sm font-semibold transition-colors duration-150 ${
                 locale === 'fil'
-                  ? 'bg-teal-900 text-white'
-                  : 'text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#1A74FB] text-white'
+                  : 'text-[#6B7280] hover:text-[#111827]'
               }`}
             >
               Filipino
@@ -84,9 +102,10 @@ export function Header({
             <button
               type="button"
               onClick={openConfirm}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-[#4B5563] shadow-xs ring-1 ring-[#C9C8C9]/60 transition-colors hover:text-[#E72638] hover:ring-[#F77E8E]"
             >
-              {t('header.clearData')}
+              <TrashIcon className="h-4 w-4" />
+              <span>{t('header.clearData')}</span>
             </button>
           )}
         </div>
@@ -95,26 +114,33 @@ export function Header({
       <dialog
         ref={dialogRef}
         aria-labelledby="clear-data-title"
-        className="mx-auto my-auto w-[min(92vw,28rem)] rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl"
+        className="mx-auto my-auto w-[min(92vw,28rem)] rounded-3xl border border-[#C9C8C9]/60 bg-white p-6 text-[#111827] shadow-2xl"
       >
-        <h2 id="clear-data-title" className="text-lg font-bold text-slate-900">
-          {t('header.clearDataTitle')}
-        </h2>
-        <p className="mt-2 text-base leading-relaxed text-slate-700">
-          {t('header.clearDataBody')}
-        </p>
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E72638]/10 text-[#E72638]">
+            <TrashIcon className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 id="clear-data-title" className="text-lg font-bold text-[#111827]">
+              {t('header.clearDataTitle')}
+            </h2>
+            <p className="mt-1.5 text-base leading-relaxed text-[#6B7280]">
+              {t('header.clearDataBody')}
+            </p>
+          </div>
+        </div>
+        <div className="mt-6 flex flex-wrap justify-end gap-2.5">
           <button
             type="button"
             onClick={closeConfirm}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-base font-semibold text-slate-800 hover:bg-slate-100"
+            className="rounded-full border border-[#C9C8C9] bg-white px-5 py-2 text-sm font-semibold text-[#374151] transition-colors hover:bg-[#F0F0F0]"
           >
             {t('header.cancel')}
           </button>
           <button
             type="button"
             onClick={() => void handleConfirmClear()}
-            className="rounded-lg bg-red-700 px-4 py-2 text-base font-semibold text-white hover:bg-red-800"
+            className="rounded-full bg-[#E72638] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#c81e2e]"
           >
             {t('header.confirmClear')}
           </button>

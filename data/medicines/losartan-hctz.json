@@ -14,6 +14,73 @@
     "Philippine National Formulary (PNF) — Draft reference pending pharmacist verification",
     "FDA Approved Prescribing Information — Draft reference pending pharmacist verification"
   ],
+  "profileSafetyNotes": [
+    {
+      "id": "losartan-hctz-pregnancy-urgent",
+      "appliesTo": { "condition": "pregnant_or_breastfeeding" },
+      "severity": "urgent",
+      "title": {
+        "en": "Urgent question for your doctor: Pregnancy & Breastfeeding",
+        "fil": "Mahalagang tanong agad sa doktor: Pagbubuntis at Pagpapasuso"
+      },
+      "body": {
+        "en": "This combination medicine contains Losartan, which can harm an unborn baby. Contact your doctor immediately if you are pregnant or breastfeeding.",
+        "fil": "May Losartan ang combination pill na ito na maaaring makasama sa sanggol. Makipag-ugnayan agad sa doktor kung ikaw ay buntis o nagpapasuso."
+      }
+    },
+    {
+      "id": "losartan-hctz-female-childbearing",
+      "appliesTo": { "sex": "female", "minAge": 18, "maxAge": 50 },
+      "severity": "caution",
+      "title": {
+        "en": "Reminder to discuss with your doctor: Pregnancy planning",
+        "fil": "Paalala na itanong sa doktor: Kung may planong magbuntis"
+      },
+      "body": {
+        "en": "Tell your doctor right away if you become pregnant or plan to become pregnant while taking Losartan + Hydrochlorothiazide.",
+        "fil": "Sabihin agad sa doktor kung ikaw ay buntis o nagpaplanong magbuntis habang umiinom ng Losartan + Hydrochlorothiazide."
+      }
+    },
+    {
+      "id": "losartan-hctz-kidney",
+      "appliesTo": { "condition": "kidney_disease" },
+      "severity": "caution",
+      "title": {
+        "en": "Question for your doctor: Kidney & electrolyte monitoring",
+        "fil": "Tanong sa doktor: Pag-check ng kidney at electrolytes"
+      },
+      "body": {
+        "en": "Because this pill contains both Losartan and a water pill (HCTZ), ask your doctor how often to monitor your kidney labs and electrolytes (sodium and potassium).",
+        "fil": "Dahil may Losartan at water pill (HCTZ) ito, itanong sa doktor kung gaano kadalas dapat i-check ang kidney at electrolytes (sodium at potassium) mo."
+      }
+    },
+    {
+      "id": "losartan-hctz-gout",
+      "appliesTo": { "condition": "gout" },
+      "severity": "caution",
+      "title": {
+        "en": "Question for your doctor: Uric acid & gout flares",
+        "fil": "Tanong sa doktor: Uric acid at gout"
+      },
+      "body": {
+        "en": "Hydrochlorothiazide can sometimes affect uric acid levels. Ask your doctor if you should watch for joint pain or gout flares.",
+        "fil": "Minsan naaapektuhan ng Hydrochlorothiazide ang uric acid. Itanong sa doktor kung dapat bantayan ang pananakit ng kasukasuan o gout."
+      }
+    },
+    {
+      "id": "losartan-hctz-senior",
+      "appliesTo": { "minAge": 65 },
+      "severity": "caution",
+      "title": {
+        "en": "Question to ask your doctor (Age 65+): Hydration & dizziness",
+        "fil": "Tanong sa doktor (Edad 65+): Tubig at pag-iwas sa pagkahilo"
+      },
+      "body": {
+        "en": "Take this in the morning to avoid nighttime trips to the bathroom, stand up slowly, and ask your doctor how much fluid is safe for you daily.",
+        "fil": "Mas mainam inumin ito sa umaga para hindi madalas umihi sa gabi, tumayo nang dahan-dahan, at magtanong sa doktor kung gaano karaming tubig ang tama sa iyo."
+      }
+    }
+  ],
   "content": {
     "en": {
       "purpose": "This combination pill puts two blood pressure medicines in one tablet to help control high blood pressure when one medicine alone is not enough.",

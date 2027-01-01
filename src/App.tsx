@@ -9,8 +9,11 @@ import {
 import i18n from './i18n';
 import {
   clearAllUserData,
+  DEFAULT_BODY_PROFILE,
+  getBodyProfile,
   getDisclaimerAccepted,
   getSavedLanguage,
+  saveBodyProfile,
   saveLanguage,
   setDisclaimerAccepted,
 } from './db/clarimedDb';
@@ -19,24 +22,27 @@ import { WelcomePage } from './pages/WelcomePage';
 import { SearchPage } from './pages/SearchPage';
 import { MedicinePage } from './pages/MedicinePage';
 import { WarningsPage } from './pages/WarningsPage';
-import type { SupportedLocale } from './types/medicine';
+import type { BodyProfile, SupportedLocale } from './types/medicine';
 
 function AppRoutes() {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
   const [locale, setLocale] = useState<SupportedLocale>('en');
   const [accepted, setAccepted] = useState(false);
+  const [profile, setProfile] = useState<BodyProfile>(DEFAULT_BODY_PROFILE);
 
   useEffect(() => {
     let active = true;
     async function hydrate() {
-      const [savedLang, isAccepted] = await Promise.all([
+      const [savedLang, isAccepted, savedProfile] = await Promise.all([
         getSavedLanguage(),
         getDisclaimerAccepted(),
+        getBodyProfile(),
       ]);
       if (!active) return;
       setLocale(savedLang);
       setAccepted(isAccepted);
+      setProfile(savedProfile);
       await i18n.changeLanguage(savedLang);
       document.documentElement.lang = savedLang;
       setReady(true);
@@ -54,6 +60,11 @@ function AppRoutes() {
     await saveLanguage(nextLocale);
   };
 
+  const handleChangeProfile = (nextProfile: BodyProfile) => {
+    setProfile(nextProfile);
+    void saveBodyProfile(nextProfile);
+  };
+
   const handleAcceptDisclaimer = async () => {
     await setDisclaimerAccepted();
     setAccepted(true);
@@ -63,6 +74,7 @@ function AppRoutes() {
   const handleClearAllData = async () => {
     await clearAllUserData();
     setLocale('en');
+    setProfile(DEFAULT_BODY_PROFILE);
     await i18n.changeLanguage('en');
     document.documentElement.lang = 'en';
     setAccepted(false);
@@ -71,7 +83,7 @@ function AppRoutes() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-700">
+      <div className="flex min-h-screen items-center justify-center bg-[#F0F0F0] text-base font-medium text-[#6B7280]">
         Loading Clarimed…
       </div>
     );
@@ -79,7 +91,7 @@ function AppRoutes() {
 
   if (!accepted) {
     return (
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-[#F0F0F0]">
         <WelcomePage
           locale={locale}
           onChangeLocale={handleChangeLocale}
@@ -90,18 +102,42 @@ function AppRoutes() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
+    <div className="min-h-screen bg-[#F0F0F0] pb-14">
       <Header
         locale={locale}
         onChangeLocale={handleChangeLocale}
         onClearAllData={handleClearAllData}
       />
       <Routes>
-        <Route path="/search" element={<SearchPage />} />
-        <Route path="/medicine/:id" element={<MedicinePage locale={locale} />} />
+        <Route
+          path="/search"
+          element={
+            <SearchPage
+              locale={locale}
+              profile={profile}
+              onChangeProfile={handleChangeProfile}
+            />
+          }
+        />
+        <Route
+          path="/medicine/:id"
+          element={
+            <MedicinePage
+              locale={locale}
+              profile={profile}
+              onChangeProfile={handleChangeProfile}
+            />
+          }
+        />
         <Route
           path="/medicine/:id/warnings"
-          element={<WarningsPage locale={locale} />}
+          element={
+            <WarningsPage
+              locale={locale}
+              profile={profile}
+              onChangeProfile={handleChangeProfile}
+            />
+          }
         />
         <Route path="*" element={<Navigate to="/search" replace />} />
       </Routes>

@@ -53,6 +53,24 @@ function validateRecord(fileName: string, record: MedicineRecord): string[] {
 
   assertNonEmptyStringArray(record.sources, `${prefix}.sources`, errors);
 
+  if (record.profileSafetyNotes !== undefined) {
+    if (!Array.isArray(record.profileSafetyNotes)) {
+      errors.push(`${prefix}.profileSafetyNotes must be an array`);
+    } else {
+      record.profileSafetyNotes.forEach((note, idx) => {
+        const notePrefix = `${prefix}.profileSafetyNotes[${idx}]`;
+        assertNonEmptyString(note?.id, `${notePrefix}.id`, errors);
+        if (note?.severity !== 'urgent' && note?.severity !== 'caution') {
+          errors.push(`${notePrefix}.severity must be "urgent" or "caution"`);
+        }
+        for (const locale of LOCALES) {
+          assertNonEmptyString(note?.title?.[locale], `${notePrefix}.title.${locale}`, errors);
+          assertNonEmptyString(note?.body?.[locale], `${notePrefix}.body.${locale}`, errors);
+        }
+      });
+    }
+  }
+
   for (const locale of LOCALES) {
     const loc = record.content?.[locale];
     if (!loc) {
