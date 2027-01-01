@@ -71,7 +71,7 @@ function AppRoutes() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-700">
+      <div className="flex min-h-screen items-center justify-center bg-[#F0F0F0] text-base font-medium text-[#6B7280]">
         Loading Clarimed…
       </div>
     );
@@ -79,7 +79,7 @@ function AppRoutes() {
 
   if (!accepted) {
     return (
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-[#F0F0F0]">
         <WelcomePage
           locale={locale}
           onChangeLocale={handleChangeLocale}
@@ -90,14 +90,14 @@ function AppRoutes() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
+    <div className="min-h-screen bg-[#F0F0F0] pb-14">
       <Header
         locale={locale}
         onChangeLocale={handleChangeLocale}
         onClearAllData={handleClearAllData}
       />
       <Routes>
-        <Route path="/search" element={<SearchPage />} />
+        <Route path="/search" element={<SearchPage locale={locale} />} />
         <Route path="/medicine/:id" element={<MedicinePage locale={locale} />} />
         <Route
           path="/medicine/:id/warnings"
